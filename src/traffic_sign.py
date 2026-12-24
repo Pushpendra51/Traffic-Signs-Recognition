@@ -75,6 +75,7 @@ plt.title('Accuracy')
 plt.xlabel('epochs')
 plt.ylabel('accuracy')
 plt.legend()
+plt.savefig('training_accuracy.png')
 plt.show()
 
 plt.figure(1)
@@ -84,6 +85,7 @@ plt.title('Loss')
 plt.xlabel('epochs')
 plt.ylabel('loss')
 plt.legend()
+plt.savefig('training_loss.png')
 plt.show()
 
 #testing accuracy on test dataset
