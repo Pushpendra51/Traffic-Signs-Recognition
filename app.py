@@ -1,3 +1,4 @@
+import re
 import hashlib
 from pathlib import Path
 
@@ -10,7 +11,7 @@ st.set_page_config(page_title="Traffic Sign Recognition", page_icon="🚦", layo
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "src" / "my_model.h5"
-TRAIN_DIR = BASE_DIR / "Train"
+SAMPLE_DIR = BASE_DIR / "sample_images"
 
 CLASSES = {
     0: "Speed limit (20km/h)", 1: "Speed limit (30km/h)",
@@ -35,31 +36,39 @@ CLASSES = {
 }
 
 def get_sample_signs():
-    """Select six clear, high-resolution examples from the training folders."""
-    # Representative signs: speed limit, yield, stop, no entry,
-    # children crossing, and keep right.
+    """Load the six user-selected images from sample_images, including nested folders."""
     featured_classes = [1, 13, 14, 17, 28, 38]
-    samples = []
     valid_extensions = {".png", ".jpg", ".jpeg", ".ppm", ".bmp"}
+    samples = []
+
+    if not SAMPLE_DIR.is_dir():
+        return samples
+
+    # rglob supports the current nested folder arrangement in VS Code.
+    image_paths = [
+        p for p in SAMPLE_DIR.rglob("*")
+        if p.is_file() and p.suffix.lower() in valid_extensions
+    ]
 
     for class_id in featured_classes:
-        class_dir = TRAIN_DIR / str(class_id)
-        if not class_dir.is_dir():
+        matching = []
+        for image_path in image_paths:
+            # Dataset filenames begin with the zero-padded class ID,
+            # e.g. 00028_00000_00023.png.
+            match = re.match(r"^(\d+)_", image_path.stem)
+            if match and int(match.group(1)) == class_id:
+                matching.append(image_path)
+
+        if not matching:
             continue
 
-        image_paths = [
-            p for p in class_dir.iterdir()
-            if p.is_file() and p.suffix.lower() in valid_extensions
-        ]
-
-        # Prefer the largest source image to reduce visible pixelation.
+        # Use the largest available copy for this class.
         best_image = None
         best_area = -1
-        for image_path in image_paths:
+        for image_path in matching:
             try:
                 with Image.open(image_path) as image:
-                    width, height = image.size
-                    area = width * height
+                    area = image.width * image.height
                     if area > best_area:
                         best_area = area
                         best_image = image_path
@@ -184,7 +193,7 @@ st.markdown('<div class="section-heading">🚦 Explore Sample Traffic Signs</div
 st.caption("Six carefully selected examples from the training dataset. Select any sign to analyze it with your CNN model.")
 samples = get_sample_signs()
 if len(samples) != 6:
-    st.warning(f"Found {len(samples)} of 6 featured samples. Check the corresponding folders inside Train.")
+    st.warning(f"Found {len(samples)} of 6 featured samples. Check that one image for each featured class is inside sample_images.")
 
 if samples:
     for start in range(0, len(samples), 3):
@@ -203,7 +212,7 @@ if samples:
                         args=(sample["id"],),
                     )
 else:
-    st.markdown('<div class="custom-message">No featured training images found. Check the selected class folders inside Train.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="custom-message">No featured training images found. Add the six selected image files inside sample_images.</div>', unsafe_allow_html=True)
 
 # ---------------- INPUT / PREVIEW ----------------
 st.divider()
