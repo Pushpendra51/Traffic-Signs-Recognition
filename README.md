@@ -1,42 +1,28 @@
-# Traffic Signs Recognition
+# 🚦 Traffic Sign Recognition System
 
-A CNN-based deep learning project that recognizes and classifies traffic signs from images into 43 different categories.
+A deep learning-based Traffic Sign Recognition System that classifies road traffic signs into 43 different categories using a Convolutional Neural Network (CNN).
 
-## 🎯 Objective
+## 🌐 Live Demo
 
-The main objective of this project is to develop a computer-vision-based system that can automatically identify traffic signs from uploaded images using a Convolutional Neural Network (CNN).
+[Launch Traffic Sign Recognition App](https://traffic-signs-rec0gnition.streamlit.app/)
 
-## 🚦 Features
+## 📌 Project Overview
 
-- Upload a traffic sign image
-- Preprocess the input image
-- Classify the image using a trained CNN model
-- Recognize 43 different traffic sign categories
-- Display the predicted traffic sign through a Tkinter GUI
+This project uses computer vision and deep learning to recognize traffic signs from uploaded images. Users can select sample traffic signs or upload their own images to receive predictions with confidence scores.
 
-## 🧠 Project Workflow
+## ✨ Features
 
-Image Upload  
-↓  
-Image Preprocessing  
-↓  
-CNN Model  
-↓  
-Prediction  
-↓  
-Traffic Sign Classification
+- Recognition of 43 traffic sign classes.
+- CNN-based image classification.
+- Upload custom traffic sign images.
+- Six sample traffic signs for quick testing.
+- Prediction confidence score.
+- Top 5 prediction results.
+- Prediction history and analytics.
+- Interactive Streamlit web interface.
+- Dark UI with orange accents.
 
-## 📊 Dataset
-
-The model was trained using the **German Traffic Sign Recognition Benchmark (GTSRB)** dataset.
-
-The dataset contains images belonging to 43 different traffic sign classes.
-
-The dataset itself is not included in this repository because of its size.
-
-## 📈 Model Performance
-
-The trained CNN model was evaluated on the GTSRB test dataset.
+## 🧠 Model Performance
 
 | Metric | Score |
 |---|---:|
@@ -45,46 +31,99 @@ The trained CNN model was evaluated on the GTSRB test dataset.
 | Recall | 94.35% |
 | F1-Score | 94.22% |
 
-The model classifies traffic signs across 43 different classes.
+## 🛠️ Tech Stack
 
-## 📊 Confusion Matrix
+- **Language:** Python
+- **Deep Learning:** TensorFlow, Keras
+- **Image Processing:** OpenCV, Pillow
+- **Data Analysis:** NumPy, Pandas
+- **Visualization:** Matplotlib
+- **Web Framework:** Streamlit
+- **Model:** Convolutional Neural Network (CNN)
 
-The confusion matrix shows the classification performance across all 43 traffic sign classes.
-
-![Confusion Matrix](results/confusion_matrix.png)
-
-## 🖥️ Application Demo
-
-The Tkinter-based GUI allows users to upload a traffic sign image and receive the predicted traffic sign classification.
-
-![Traffic Sign Recognition GUI](results/traffic_sign_gui.png)
-
-## 🛠️ Technologies Used
-
-- Python
-- TensorFlow
-- Keras
-- NumPy
-- Pillow
-- Tkinter
-- CNN
-- Computer Vision
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 Traffic-Signs-Recognition/
 │
-├── src/
-│   ├── traffic_sign.py
-│   └── my_model.h5
-│
-├── results/
-│   └── confusion_matrix.png
-│
+├── app.py
 ├── gui.py
 ├── evaluate.py
+├── traffic_sign.py
 ├── requirements.txt
-├── traffic_light_image.png
-├── .gitignore
-└── README.md
+├── README.md
+│
+├── src/
+│   └── my_model.h5
+│
+├── sample_images/
+│   └── Six sample traffic sign images
+│
+├── Train/
+├── Test/
+├── Meta/
+├── models/
+└── results/
+```
+
+## ⚙️ Installation and Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Pushpendra51/Traffic-Signs-Recognition.git
+cd Traffic-Signs-Recognition
+```
+
+**2. Create a virtual environment**
+
+```bash
+python -m venv venv
+```
+
+**3. Activate the environment**
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+**4. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**5. Run the application**
+
+```bash
+streamlit run app.py
+```
+
+Open `http://localhost:8501` in your browser.
+
+## 🔍 How It Works
+
+1. User selects a sample image or uploads a traffic sign image.
+2. The image is converted to RGB and resized to 30 × 30 pixels.
+3. The trained CNN model processes the image.
+4. The system predicts the traffic sign category.
+5. The predicted class and confidence score are displayed.
+
+## 📊 Model Evaluation
+
+The model was evaluated using accuracy, precision, recall, F1-score, and a confusion matrix.
+
+Evaluation results and visualizations are available in the `results/` directory.
+
+## 👨‍💻 Author
+
+**Pushpendra**
+
+- GitHub: [@Pushpendra51](https://github.com/Pushpendra51)
+- Portfolio: [Pushpendra's Portfolio](https://pushpendraportfolio.vercel.app/)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
