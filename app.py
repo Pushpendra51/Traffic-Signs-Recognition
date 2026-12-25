@@ -55,8 +55,8 @@ def get_sample_signs():
         for image_path in image_paths:
             # Dataset filenames begin with the zero-padded class ID,
             # e.g. 00028_00000_00023.png.
-            match = re.match(r"^(\d+)_", image_path.stem)
-            if match and int(match.group(1)) == class_id:
+            class_prefix = image_path.stem.split("_")[0]
+            if class_prefix.isdigit() and int(class_prefix) == class_id:
                 matching.append(image_path)
 
         if not matching:
